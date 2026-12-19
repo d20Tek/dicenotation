@@ -1,6 +1,10 @@
 # Release Notes 
 These are the release notes for our various updates. You can see how the library has evolved and the latest capabilities. 
 
+### Next Release (5.2.2 - unreleased):
+- Updated the applicable .NET 10 ASP.NET Core and Microsoft.Extensions package references to 10.0.16.
+- Security: this updates the transitive `Microsoft.Extensions.Validation` dependency from 10.0.14 to the patched 10.0.16, addressing high-severity denial-of-service advisory [GHSA-rqwp-67g9-2w53](https://github.com/advisories/GHSA-rqwp-67g9-2w53). The resolved path is `Microsoft.AspNetCore.Components.Web` → `Microsoft.AspNetCore.Components.Forms` → `Microsoft.Extensions.Validation`.
+
 ### Current Release (5.2.1):
 - Converted test projects to be MSTest.Sdk based, which allows for running tests in Visual Studio Test Explorer without needing to install the MSTest.TestAdapter package.
 - Ensure the DiceNotation package is trimmable and compatible with .NET 10 Native AOT, and the DiceNotation.Blazor package is trimmable, so its JS interop types keep their properties when a Blazor WebAssembly app is trimmed.
